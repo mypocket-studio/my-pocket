@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "My pocket",
+  "short_name": "My pocket",
+  "description": "A little more room in your everyday life.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3eb",
+  "theme_color": "#42634b",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "9F9B7FD5-5785-4C7D-B9B2-39F0D5CF8F61.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
