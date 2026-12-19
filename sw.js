@@ -1,9 +1,10 @@
-const CACHE='mypocket-shell-v1';
 const ROOT=new URL('./',self.location.href);
+const PREFIX='mypocket-shell:'+ROOT.pathname+':';
+const CACHE=PREFIX+'v1';
 const SHELL=new URL('index.html',ROOT).href;
 const ASSETS=[SHELL,new URL('manifest.webmanifest',ROOT).href,new URL('9F9B7FD5-5785-4C7D-B9B2-39F0D5CF8F61.png',ROOT).href];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)))});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mypocket-shell-')&&k!==CACHE).map(k=>caches.delete(k)))))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))))});
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==ROOT.origin)return;
