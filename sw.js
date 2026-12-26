@@ -13,3 +13,13 @@ self.addEventListener('fetch',event=>{
  }
  if(ASSETS.includes(url.href)&&url.href!==SHELL)event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(req))||fetch(req)));
 });
+
+self.addEventListener('push',event=>{
+ let payload={};try{payload=event.data?.json()||{}}catch(e){}
+ const en=payload.language==='en';
+ event.waitUntil(self.registration.showNotification('My pocket',{body:en?'Time to check your wallet.':'お財布を確認しましょう。',tag:'mypocket-weekly',icon:ASSETS[2],data:{url:ROOT.href}}));
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ event.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const existing=windows.find(client=>{const url=new URL(client.url);return url.origin===ROOT.origin&&(url.pathname===ROOT.pathname||url.pathname===new URL(SHELL).pathname)});if(existing)return existing.focus();return self.clients.openWindow(ROOT.href)})());
+});
