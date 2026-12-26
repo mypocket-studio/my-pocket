@@ -9,7 +9,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==ROOT.origin)return;
  if(req.mode==='navigate'&&(url.pathname===ROOT.pathname||url.pathname===new URL(SHELL).pathname)){
- event.respondWith(fetch(req).then(async res=>{if(res.ok){try{const cache=await caches.open(CACHE);await cache.put(SHELL,res.clone())}catch(e){}}return res}).catch(()=>caches.open(CACHE).then(cache=>cache.match(SHELL))));return;
+ event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(SHELL);if(self.navigator.onLine===false&&cached)return cached;try{return await fetch(req).then(async res=>{if(res.ok){try{const cache=await caches.open(CACHE);await cache.put(SHELL,res.clone())}catch(e){}}return res})}catch(e){return cached||Response.error()}})());return;
  }
  if(ASSETS.includes(url.href)&&url.href!==SHELL)event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(req))||fetch(req)));
 });
