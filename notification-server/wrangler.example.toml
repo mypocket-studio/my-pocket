@@ -1,0 +1,17 @@
+# Deployment template only. Copy to wrangler.toml after creating a D1 database.
+name = "mypocket-notifications"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://mypocket-studio.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mypocket-notifications"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Enable only after the scheduled handler and Web Push sender are tested:
+# [triggers]
+# crons = ["*/5 * * * *"]
