@@ -13,3 +13,11 @@ export async function unregister(db,id,token){
  const result=await db.prepare("DELETE FROM subscriptions WHERE id=? AND token_hash=?").bind(id,await hash(token)).run();
  return result.meta.changes===1;
 }
+
+export async function updateSchedule(db,id,token,input){
+ if(typeof id!=='string'||id.length>64||typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))return false;
+ if(!input||!Number.isInteger(input.day)||input.day<0||input.day>6||typeof input.time!=='string'||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(input.time)||typeof input.zone!=='string'||!input.zone||input.zone.length>100||typeof input.enabled!=='boolean'||!['ja','en'].includes(input.language))throw Error('invalid schedule');
+ new Intl.DateTimeFormat('en',{timeZone:input.zone});
+ const result=await db.prepare("UPDATE subscriptions SET day=?,time=?,zone=?,language=?,enabled=? WHERE id=? AND token_hash=?").bind(input.day,input.time,input.zone,input.language,input.enabled?1:0,id,await hash(token)).run();
+ return result.meta.changes===1;
+}
