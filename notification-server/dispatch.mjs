@@ -14,8 +14,13 @@ export async function dispatchReminder(record, now, store, sender) {
      await store.removeExpired(record.id,claim);
      return 'expired';
    }
-   await store.release(record.id,claim);
-   return 'retry';
+   // Retry only explicit rate-limit rejection. A timeout or server failure
+   // may have occurred after acceptance; retain today's claim in that case.
+   if(error?.statusCode===429){
+     await store.release(record.id,claim);
+     return 'retry';
+   }
+   return 'uncertain';
  }
  // Keep claim if recording success fails; do not blindly resend.
  await store.markSent(record.id,claim,due.date);
