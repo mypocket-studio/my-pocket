@@ -1,0 +1,13 @@
+# Local deployment configuration and credentials
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+.wrangler/
